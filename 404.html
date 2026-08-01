@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found | TVA Motors</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0A0A0B">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-canvas text-primary dark:bg-primary dark:text-secondary font-body antialiased min-h-screen flex flex-col transition-colors duration-300">
+
+  <div id="preloader">
+    <div class="preloader-logo">TVA<span style="color:#EAB308">MOTORS</span></div>
+    <div class="preloader-bar"><div class="preloader-progress" id="preloader-progress"></div></div>
+    <div class="preloader-hint">Recalculating route</div>
+  </div>
+
+  <header class="site-nav fixed top-6 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl z-[9995] glass rounded-full">
+    <div class="px-5 sm:px-7 h-16 flex items-center justify-between gap-6">
+      <a href="index.html" class="text-xl font-display font-extrabold tracking-tight uppercase">
+        TVA<span class="text-gradient-gold">MOTORS</span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-8 text-sm">
+        <a href="index.html" class="nav-link font-semibold">Home</a>
+        <a href="inventory.html" class="nav-link font-semibold">Inventory</a>
+        <a href="contact.html" class="nav-link font-semibold">Contact</a>
+      </nav>
+      <button class="theme-toggle icon-btn" type="button">
+        <i data-lucide="sun" class="icon-sun hidden w-4 h-4"></i>
+        <i data-lucide="moon" class="icon-moon w-4 h-4"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-grow flex items-center justify-center text-center px-6 pt-28 pb-20 mesh-bg">
+    <div class="max-w-xl">
+      <p class="font-display font-extrabold text-[clamp(6rem,22vw,13rem)] leading-none text-gradient-gold tracking-[-0.05em] mb-2" data-reveal="scale">404</p>
+
+      <h1 class="font-display font-extrabold text-3xl md:text-4xl uppercase tracking-[-0.02em] mb-5" data-reveal data-reveal-delay="120">
+        Off the beaten path
+      </h1>
+      <p class="opacity-65 text-lg mb-10 balance" data-reveal data-reveal-delay="200">
+        The vehicle or page you are looking for has been relocated, sold, or never existed in our inventory.
+      </p>
+
+      <div class="flex flex-wrap gap-4 justify-center mb-14" data-reveal data-reveal-delay="280">
+        <a href="index.html" class="btn btn-primary" data-magnetic="8">
+          <i data-lucide="home" class="w-4 h-4"></i> Return to showroom
+        </a>
+        <a href="inventory.html" class="btn btn-outline" data-magnetic="8">Browse inventory</a>
+      </div>
+
+      <div class="surface p-6 text-left" data-reveal data-reveal-delay="340">
+        <p class="text-[11px] font-bold uppercase tracking-[.16em] opacity-45 mb-4">Popular destinations</p>
+        <div class="grid sm:grid-cols-2 gap-2">
+          <a href="inventory.html" class="flex items-center justify-between gap-3 p-3 rounded-md hover:bg-primary/5 dark:hover:bg-white/5 transition group">
+            <span class="flex items-center gap-3 text-sm font-semibold"><i data-lucide="car" class="w-4 h-4 text-accent"></i> The collection</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all"></i>
+          </a>
+          <a href="financing.html" class="flex items-center justify-between gap-3 p-3 rounded-md hover:bg-primary/5 dark:hover:bg-white/5 transition group">
+            <span class="flex items-center gap-3 text-sm font-semibold"><i data-lucide="calculator" class="w-4 h-4 text-accent"></i> Financing</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all"></i>
+          </a>
+          <a href="about.html" class="flex items-center justify-between gap-3 p-3 rounded-md hover:bg-primary/5 dark:hover:bg-white/5 transition group">
+            <span class="flex items-center gap-3 text-sm font-semibold"><i data-lucide="landmark" class="w-4 h-4 text-accent"></i> Our heritage</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all"></i>
+          </a>
+          <a href="contact.html" class="flex items-center justify-between gap-3 p-3 rounded-md hover:bg-primary/5 dark:hover:bg-white/5 transition group">
+            <span class="flex items-center gap-3 text-sm font-semibold"><i data-lucide="message-circle" class="w-4 h-4 text-accent"></i> Talk to us</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 opacity-30 group-hover:opacity-100 group-hover:translate-x-1 transition-all"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-primary text-secondary border-t border-white/10 py-8">
+    <div class="container mx-auto px-6 text-center text-xs text-white/35">
+      &copy; 2026 TVA Motors. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/interactive.js"></script>
+</body>
+</html>

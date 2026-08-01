@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TVA Motors | Premium Car Dealership</title>
+  <meta name="description" content="TVA Motors offers a curated selection of luxury and premium vehicles. Compare models, estimate payments, and experience automotive excellence.">
+  <meta name="theme-color" content="#0A0A0B">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AutoDealer",
+      "name": "TVA Motors",
+      "image": "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+      "description": "Premium luxury vehicle dealership."
+    }
+  </script>
+</head>
+<body class="bg-canvas text-primary dark:bg-primary dark:text-secondary font-body antialiased transition-colors duration-300">
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="preloader-logo">TVA<span style="color:#EAB308">MOTORS</span></div>
+    <div class="preloader-bar"><div class="preloader-progress" id="preloader-progress"></div></div>
+    <div class="preloader-hint">Curating the collection</div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="site-nav fixed top-6 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl z-[9995] glass rounded-full">
+    <div class="px-5 sm:px-7 h-16 flex items-center justify-between gap-6">
+      <a href="index.html" class="text-xl font-display font-extrabold tracking-tight uppercase shrink-0">
+        TVA<span class="text-gradient-gold">MOTORS</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8 text-sm">
+        <a href="index.html" class="nav-link font-semibold">Home</a>
+        <a href="about.html" class="nav-link font-semibold">About</a>
+        <a href="inventory.html" class="nav-link font-semibold">Inventory</a>
+        <a href="financing.html" class="nav-link font-semibold">Financing</a>
+        <a href="contact.html" class="nav-link font-semibold">Contact</a>
+      </nav>
+
+      <div class="hidden lg:flex items-center gap-2 shrink-0">
+        <a href="inventory.html" class="icon-btn relative" aria-label="Saved vehicles">
+          <i data-lucide="heart" class="w-4 h-4"></i>
+          <span data-saved-count class="absolute -top-1 -right-1 min-w-[1.1rem] h-[1.1rem] px-1 grid place-items-center rounded-full bg-accent text-primary text-[10px] font-bold">0</span>
+        </a>
+        <button class="theme-toggle icon-btn" type="button">
+          <i data-lucide="sun" class="icon-sun hidden w-4 h-4"></i>
+          <i data-lucide="moon" class="icon-moon w-4 h-4"></i>
+        </button>
+        <a href="login.html" class="btn btn-primary btn-sm" data-magnetic="6">Sign In</a>
+      </div>
+
+      <button id="nav-open" class="lg:hidden icon-btn" aria-label="Open menu">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="nav-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[9996] hidden opacity-0 transition-opacity duration-300"></div>
+
+  <div id="nav-drawer" class="fixed top-0 left-0 h-full w-[82%] max-w-sm bg-canvas dark:bg-primary z-[9997] -translate-x-full transition-transform duration-500 ease-smooth shadow-2xl flex flex-col">
+    <div class="p-6 flex justify-between items-center border-b border-primary/10 dark:border-white/10">
+      <span class="text-xl font-display font-extrabold uppercase tracking-tight">TVA<span class="text-gradient-gold">MOTORS</span></span>
+      <button id="nav-close" class="icon-btn" aria-label="Close menu">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <nav class="flex flex-col p-6 gap-5 flex-grow">
+      <a href="index.html" class="font-display text-2xl font-bold uppercase tracking-tight">Home</a>
+      <a href="about.html" class="font-display text-2xl font-bold uppercase tracking-tight">About</a>
+      <a href="inventory.html" class="font-display text-2xl font-bold uppercase tracking-tight">Inventory</a>
+      <a href="financing.html" class="font-display text-2xl font-bold uppercase tracking-tight">Financing</a>
+      <a href="contact.html" class="font-display text-2xl font-bold uppercase tracking-tight">Contact</a>
+      <a href="login.html" class="font-display text-2xl font-bold uppercase tracking-tight text-accent mt-auto">Sign In</a>
+    </nav>
+    <div class="p-6 border-t border-primary/10 dark:border-white/10 flex justify-between items-center">
+      <span class="text-[11px] font-bold uppercase tracking-[.18em] opacity-60">Appearance</span>
+      <button class="theme-toggle icon-btn" type="button">
+        <i data-lucide="sun" class="icon-sun hidden w-4 h-4"></i>
+        <i data-lucide="moon" class="icon-moon w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ================================================================ HERO -->
+    <section class="relative min-h-[100svh] flex items-center overflow-hidden bg-primary spotlight">
+      <div class="absolute inset-0 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+             alt="" data-parallax="0.32" data-parallax-scale="1.18"
+             class="w-full h-full object-cover opacity-50 will-change-transform">
+        <div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/55 to-primary/85"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(65%_55%_at_50%_50%,transparent_0%,rgba(7,7,10,.85)_100%)]"></div>
+      </div>
+
+      <div class="container mx-auto px-6 relative z-10 text-secondary pt-32 pb-16">
+        <div class="max-w-4xl">
+          <div class="eyebrow !border-white/20 !text-white/70 !bg-white/5 mb-7" data-reveal>
+            <span class="dot"></span> 37 vehicles in the collection
+          </div>
+
+          <h1 class="font-display font-extrabold text-[clamp(2.75rem,8.5vw,8rem)] leading-[0.86] tracking-[-0.03em] uppercase mb-7" data-split>
+            Drive the<br><span class="text-gradient-gold">Standard</span>
+          </h1>
+
+          <p class="font-body font-light text-lg md:text-xl max-w-xl text-white/65 mb-10 balance" data-reveal data-reveal-delay="400">
+            Curated premium vehicles for those who demand performance, prestige and
+            service without compromise.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 mb-14" data-reveal data-reveal-delay="520">
+            <a href="inventory.html" class="btn btn-primary" data-magnetic="8">
+              View Inventory <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#estimator" class="btn btn-on-dark" data-magnetic="8">
+              <i data-lucide="calculator" class="w-4 h-4"></i> Estimate Payment
+            </a>
+          </div>
+
+          <!-- Live quick search -->
+          <form action="inventory.html" method="get"
+                class="glass rounded-xl p-3 sm:p-4 grid grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] gap-3 max-w-3xl"
+                data-reveal data-reveal-delay="640">
+            <div>
+              <label class="field-label !text-white/50" for="q-make">Make</label>
+              <select id="q-make" name="make" class="field !bg-white/10 !border-white/15 !text-white">
+                <option value="all">All makes</option>
+                <option value="Porsche">Porsche</option>
+                <option value="Mercedes-Benz">Mercedes-Benz</option>
+                <option value="BMW">BMW</option>
+                <option value="Audi">Audi</option>
+                <option value="Lamborghini">Lamborghini</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label !text-white/50" for="q-body">Body</label>
+              <select id="q-body" name="body" class="field !bg-white/10 !border-white/15 !text-white">
+                <option value="all">Any style</option>
+                <option value="Coupe">Coupe</option>
+                <option value="SUV">SUV</option>
+                <option value="Sedan">Sedan</option>
+                <option value="Wagon">Wagon</option>
+              </select>
+            </div>
+            <div class="col-span-2 lg:col-span-1">
+              <label class="field-label !text-white/50" for="q-max">Budget up to</label>
+              <select id="q-max" name="max" class="field !bg-white/10 !border-white/15 !text-white">
+                <option value="300000">No limit</option>
+                <option value="100000">$100,000</option>
+                <option value="150000">$150,000</option>
+                <option value="200000">$200,000</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary col-span-2 lg:col-span-1 lg:self-end">
+              <i data-lucide="search" class="w-4 h-4"></i> Search
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <a href="#featured" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 hidden md:flex flex-col items-center gap-3 text-white/45 hover:text-white transition-colors" aria-label="Scroll to featured vehicles">
+        <span class="text-[10px] font-bold uppercase tracking-[.28em]">Scroll</span>
+        <span class="scroll-cue"><span></span></span>
+      </a>
+    </section>
+
+    <!-- ============================================================= MARQUEE -->
+    <section class="py-10 border-y border-primary/10 dark:border-white/10 bg-canvas dark:bg-primary">
+      <div class="marquee">
+        <div class="marquee__track">
+          <span class="marquee__item">Porsche</span><span class="marquee__item text-accent">✦</span>
+          <span class="marquee__item">Mercedes-AMG</span><span class="marquee__item text-accent">✦</span>
+          <span class="marquee__item">BMW M</span><span class="marquee__item text-accent">✦</span>
+          <span class="marquee__item">Audi Sport</span><span class="marquee__item text-accent">✦</span>
+          <span class="marquee__item">Lamborghini</span><span class="marquee__item text-accent">✦</span>
+          <span class="marquee__item">Aston Martin</span><span class="marquee__item text-accent">✦</span>
+          <span class="marquee__item">Bentley</span><span class="marquee__item text-accent">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ FEATURED -->
+    <section id="featured" class="py-24 md:py-32 bg-canvas dark:bg-primary mesh-bg">
+      <div class="container mx-auto px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div class="max-w-xl">
+            <div class="eyebrow mb-5" data-reveal><span class="dot"></span> The collection</div>
+            <h2 class="font-display font-extrabold text-4xl md:text-6xl tracking-[-0.02em] uppercase leading-[0.95] balance" data-reveal data-reveal-delay="80">
+              Featured <span class="text-gradient-gold">Vehicles</span>
+            </h2>
+          </div>
+          <p class="text-primary/60 dark:text-secondary/60 max-w-sm md:text-right" data-reveal data-reveal-delay="160">
+            Hover a card to save it, compare it, or open a quick view — no page loads required.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+
+          <!-- Vehicle 1 -->
+          <article data-vehicle data-id="porsche-911" data-name="2023 Porsche 911" data-trim="Carrera"
+                   data-make="Porsche" data-body="Coupe" data-trans="Automatic" data-fuel="Gasoline"
+                   data-year="2023" data-price="114400" data-mileage="1200" data-hp="379 hp"
+                   data-zero="4.0 s" data-drive="Rear-Wheel Drive" data-engine="3.0L Twin-Turbo Flat-6"
+                   data-img="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                   data-href="vehicle-detail.html"
+                   class="vcard flex flex-col" data-tilt="5" data-reveal>
+            <a href="vehicle-detail.html" class="absolute inset-0 z-10" aria-label="View 2023 Porsche 911 Carrera"></a>
+            <div class="vcard__media h-60">
+              <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="2023 Porsche 911 Carrera">
+              <span class="badge badge-new absolute top-3 left-3 z-20">New arrival</span>
+              <div class="vcard__actions">
+                <button type="button" data-quickview aria-label="Quick view 2023 Porsche 911"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                <button type="button" data-save aria-label="Save vehicle"><i data-lucide="heart" class="w-4 h-4"></i></button>
+                <button type="button" data-compare aria-label="Add to comparison"><i data-lucide="git-compare" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+            <div class="p-6 flex flex-col flex-grow">
+              <h3 class="font-display font-bold text-2xl tracking-tight leading-tight">2023 Porsche 911</h3>
+              <p class="text-[11px] uppercase tracking-[.18em] font-bold opacity-45 mt-1 mb-5">Carrera</p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="spec"><i data-lucide="gauge" class="w-3 h-3"></i> 1,200 mi</span>
+                <span class="spec"><i data-lucide="zap" class="w-3 h-3"></i> 379 hp</span>
+                <span class="spec"><i data-lucide="timer" class="w-3 h-3"></i> 4.0s</span>
+              </div>
+              <div class="border-t border-primary/10 dark:border-white/10 pt-4 flex justify-between items-center mt-auto">
+                <p class="font-display font-extrabold text-2xl text-gradient-gold">$114,400</p>
+                <span class="text-[11px] font-bold uppercase tracking-[.16em] flex items-center gap-1 opacity-70">View <i data-lucide="arrow-right" class="w-3 h-3"></i></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Vehicle 2 -->
+          <article data-vehicle data-id="mb-g63" data-name="2022 MB G-Class" data-trim="G 63 AMG"
+                   data-make="Mercedes-Benz" data-body="SUV" data-trans="Automatic" data-fuel="Gasoline"
+                   data-year="2022" data-price="139900" data-mileage="8500" data-hp="577 hp"
+                   data-zero="4.5 s" data-drive="All-Wheel Drive" data-engine="4.0L Twin-Turbo V8"
+                   data-img="https://images.unsplash.com/photo-1617814076367-b77137c2b95b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                   data-href="vehicle-detail.html"
+                   class="vcard flex flex-col" data-tilt="5" data-reveal data-reveal-delay="110">
+            <a href="vehicle-detail.html" class="absolute inset-0 z-10" aria-label="View 2022 Mercedes-Benz G 63 AMG"></a>
+            <div class="vcard__media h-60">
+              <img src="https://images.unsplash.com/photo-1617814076367-b77137c2b95b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="2022 Mercedes-Benz G 63 AMG">
+              <span class="badge badge-dark absolute top-3 left-3 z-20">Certified</span>
+              <div class="vcard__actions">
+                <button type="button" data-quickview aria-label="Quick view 2022 MB G-Class"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                <button type="button" data-save aria-label="Save vehicle"><i data-lucide="heart" class="w-4 h-4"></i></button>
+                <button type="button" data-compare aria-label="Add to comparison"><i data-lucide="git-compare" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+            <div class="p-6 flex flex-col flex-grow">
+              <h3 class="font-display font-bold text-2xl tracking-tight leading-tight">2022 MB G-Class</h3>
+              <p class="text-[11px] uppercase tracking-[.18em] font-bold opacity-45 mt-1 mb-5">G 63 AMG</p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="spec"><i data-lucide="gauge" class="w-3 h-3"></i> 8,500 mi</span>
+                <span class="spec"><i data-lucide="zap" class="w-3 h-3"></i> 577 hp</span>
+                <span class="spec"><i data-lucide="timer" class="w-3 h-3"></i> 4.5s</span>
+              </div>
+              <div class="border-t border-primary/10 dark:border-white/10 pt-4 flex justify-between items-center mt-auto">
+                <p class="font-display font-extrabold text-2xl text-gradient-gold">$139,900</p>
+                <span class="text-[11px] font-bold uppercase tracking-[.16em] flex items-center gap-1 opacity-70">View <i data-lucide="arrow-right" class="w-3 h-3"></i></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Vehicle 3 -->
+          <article data-vehicle data-id="bmw-m4" data-name="2024 BMW M4" data-trim="Competition"
+                   data-make="BMW" data-body="Coupe" data-trans="Automatic" data-fuel="Gasoline"
+                   data-year="2024" data-price="82200" data-mileage="500" data-hp="503 hp"
+                   data-zero="3.4 s" data-drive="All-Wheel Drive" data-engine="3.0L Twin-Turbo I6"
+                   data-img="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                   data-href="vehicle-detail.html"
+                   class="vcard flex flex-col" data-tilt="5" data-reveal data-reveal-delay="220">
+            <a href="vehicle-detail.html" class="absolute inset-0 z-10" aria-label="View 2024 BMW M4 Competition"></a>
+            <div class="vcard__media h-60">
+              <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="2024 BMW M4 Competition">
+              <span class="badge badge-new absolute top-3 left-3 z-20">Just landed</span>
+              <div class="vcard__actions">
+                <button type="button" data-quickview aria-label="Quick view 2024 BMW M4"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                <button type="button" data-save aria-label="Save vehicle"><i data-lucide="heart" class="w-4 h-4"></i></button>
+                <button type="button" data-compare aria-label="Add to comparison"><i data-lucide="git-compare" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+            <div class="p-6 flex flex-col flex-grow">
+              <h3 class="font-display font-bold text-2xl tracking-tight leading-tight">2024 BMW M4</h3>
+              <p class="text-[11px] uppercase tracking-[.18em] font-bold opacity-45 mt-1 mb-5">Competition</p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="spec"><i data-lucide="gauge" class="w-3 h-3"></i> 500 mi</span>
+                <span class="spec"><i data-lucide="zap" class="w-3 h-3"></i> 503 hp</span>
+                <span class="spec"><i data-lucide="timer" class="w-3 h-3"></i> 3.4s</span>
+              </div>
+              <div class="border-t border-primary/10 dark:border-white/10 pt-4 flex justify-between items-center mt-auto">
+                <p class="font-display font-extrabold text-2xl text-gradient-gold">$82,200</p>
+                <span class="text-[11px] font-bold uppercase tracking-[.16em] flex items-center gap-1 opacity-70">View <i data-lucide="arrow-right" class="w-3 h-3"></i></span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="mt-14 flex justify-center" data-reveal>
+          <a href="inventory.html" class="btn btn-outline" data-magnetic="8">
+            Browse all 37 vehicles <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================== ESTIMATOR -->
+    <section id="estimator" class="py-24 md:py-32 bg-secondary dark:bg-[#0B0B0F] border-y border-primary/10 dark:border-white/10 grid-lines">
+      <div class="container mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-14 items-center max-w-6xl mx-auto" data-emi>
+
+          <div>
+            <div class="eyebrow mb-5" data-reveal><span class="dot"></span> Interactive</div>
+            <h2 class="font-display font-extrabold text-4xl md:text-5xl uppercase tracking-[-0.02em] leading-[0.95] mb-5 balance" data-reveal data-reveal-delay="80">
+              Build your <span class="text-gradient-gold">monthly</span>
+            </h2>
+            <p class="text-primary/60 dark:text-secondary/60 mb-9 max-w-md" data-reveal data-reveal-delay="140">
+              Move the sliders. Every figure updates instantly — no forms, no waiting for a callback.
+            </p>
+
+            <div class="space-y-7" data-reveal data-reveal-delay="200">
+              <div>
+                <div class="flex justify-between items-baseline mb-3">
+                  <label class="field-label !mb-0" for="emi-price">Vehicle price</label>
+                  <span class="font-display font-bold text-lg" data-emi-price-out>$114,400</span>
+                </div>
+                <input id="emi-price" type="range" min="40000" max="300000" step="1000" value="114400" data-emi-price>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-baseline mb-3">
+                  <label class="field-label !mb-0" for="emi-down">Down payment</label>
+                  <span class="font-display font-bold text-lg" data-emi-down-out>15%</span>
+                </div>
+                <input id="emi-down" type="range" min="0" max="60" step="1" value="15" data-emi-down>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-baseline mb-3">
+                  <label class="field-label !mb-0" for="emi-apr">Interest rate</label>
+                  <span class="font-display font-bold text-lg" data-emi-apr-out>5.5%</span>
+                </div>
+                <input id="emi-apr" type="range" min="1" max="14" step="0.1" value="5.5" data-emi-apr>
+              </div>
+
+              <div>
+                <span class="field-label">Term</span>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" class="chip" data-emi-term="36">36 mo</button>
+                  <button type="button" class="chip" data-emi-term="48">48 mo</button>
+                  <button type="button" class="chip is-active" data-emi-term="60">60 mo</button>
+                  <button type="button" class="chip" data-emi-term="72">72 mo</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface p-8 md:p-10 edge-glow" data-reveal="right" data-reveal-delay="120">
+            <p class="field-label">Estimated monthly payment</p>
+            <p class="font-display font-extrabold text-[clamp(3rem,9vw,4.75rem)] leading-none text-gradient-gold mb-8" data-emi-monthly>$0</p>
+
+            <div class="space-y-1 mb-8">
+              <div class="flex justify-between py-3 border-b border-primary/5 dark:border-white/5">
+                <span class="text-sm opacity-55">Amount financed</span>
+                <span class="font-semibold" data-emi-financed>$0</span>
+              </div>
+              <div class="flex justify-between py-3 border-b border-primary/5 dark:border-white/5">
+                <span class="text-sm opacity-55">Total interest</span>
+                <span class="font-semibold" data-emi-interest>$0</span>
+              </div>
+              <div class="flex justify-between py-3">
+                <span class="text-sm opacity-55">Total of payments</span>
+                <span class="font-semibold" data-emi-total>$0</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+              <a href="financing.html" class="btn btn-primary btn-sm">Apply for financing</a>
+              <a href="contact.html" class="btn btn-outline btn-sm">Talk to a specialist</a>
+            </div>
+            <p class="text-[11px] opacity-45 mt-6 leading-relaxed">
+              Estimates only. Final terms depend on credit approval, taxes, title and registration fees.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== EXPERIENCE -->
+    <section class="py-24 md:py-32 bg-primary relative overflow-hidden group/experience">
+      <div class="absolute inset-0 z-0 transition-opacity duration-700 opacity-25 group-hover/experience:opacity-45">
+        <img src="https://images.unsplash.com/photo-1617814076367-b77137c2b95b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+             alt="" id="experience-img" data-parallax="0.14" data-parallax-scale="1.14"
+             class="w-full h-full object-cover will-change-transform">
+        <div class="absolute inset-0 bg-gradient-to-b from-primary via-primary/50 to-primary"></div>
+      </div>
+
+      <div class="container mx-auto px-6 relative z-10 text-secondary">
+        <div class="text-center mb-16">
+          <div class="eyebrow !border-white/20 !text-white/70 !bg-white/5 mb-5" data-reveal><span class="dot"></span> Why TVA</div>
+          <h2 class="font-display font-extrabold text-4xl md:text-6xl tracking-[-0.02em] uppercase" data-reveal data-reveal-delay="80">
+            The TVA <span class="text-gradient-gold">Experience</span>
+          </h2>
+        </div>
+
+        <div class="flex flex-col max-w-5xl mx-auto">
+          <div class="group/item flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-t border-white/15 py-8 cursor-pointer transition-colors duration-300 hover:border-accent" tabindex="0" data-bg="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" data-reveal>
+            <div class="flex items-center gap-6">
+              <span class="text-accent font-display font-bold text-lg tabular-nums">01</span>
+              <h3 class="font-display font-bold text-3xl md:text-5xl uppercase tracking-[-0.02em] transition-transform duration-500 ease-smooth group-hover/item:translate-x-3">Bespoke Sourcing</h3>
+            </div>
+            <p class="text-white/45 max-w-sm text-sm group-hover/item:text-white/80 transition-colors">We leverage a global network to locate your exact specification, colourway and provenance.</p>
+          </div>
+
+          <div class="group/item flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-t border-white/15 py-8 cursor-pointer transition-colors duration-300 hover:border-accent" tabindex="0" data-bg="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" data-reveal data-reveal-delay="90">
+            <div class="flex items-center gap-6">
+              <span class="text-accent font-display font-bold text-lg tabular-nums">02</span>
+              <h3 class="font-display font-bold text-3xl md:text-5xl uppercase tracking-[-0.02em] transition-transform duration-500 ease-smooth group-hover/item:translate-x-3">Track Events</h3>
+            </div>
+            <p class="text-white/45 max-w-sm text-sm group-hover/item:text-white/80 transition-colors">Exclusive access to private track days where you can explore the limits safely.</p>
+          </div>
+
+          <div class="group/item flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-y border-white/15 py-8 cursor-pointer transition-colors duration-300 hover:border-accent" tabindex="0" data-bg="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" data-reveal data-reveal-delay="180">
+            <div class="flex items-center gap-6">
+              <span class="text-accent font-display font-bold text-lg tabular-nums">03</span>
+              <h3 class="font-display font-bold text-3xl md:text-5xl uppercase tracking-[-0.02em] transition-transform duration-500 ease-smooth group-hover/item:translate-x-3">Concierge Care</h3>
+            </div>
+            <p class="text-white/45 max-w-sm text-sm group-hover/item:text-white/80 transition-colors">White-glove maintenance, enclosed transport and priority servicing around your schedule.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================== STATS -->
+    <section class="py-20 md:py-24 bg-canvas dark:bg-primary">
+      <div class="container mx-auto px-6">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-y-12 gap-x-6 text-center">
+          <div data-reveal>
+            <span class="block font-display font-extrabold text-5xl md:text-6xl text-gradient-gold tabular-nums" data-count="1989" data-group="false">0</span>
+            <span class="text-[11px] font-bold uppercase tracking-[.2em] opacity-50 mt-2 block">Established</span>
+          </div>
+          <div data-reveal data-reveal-delay="90">
+            <span class="block font-display font-extrabold text-5xl md:text-6xl text-gradient-gold tabular-nums" data-count="2500" data-suffix="+">0</span>
+            <span class="text-[11px] font-bold uppercase tracking-[.2em] opacity-50 mt-2 block">Vehicles delivered</span>
+          </div>
+          <div data-reveal data-reveal-delay="180">
+            <span class="block font-display font-extrabold text-5xl md:text-6xl text-gradient-gold tabular-nums" data-count="150">0</span>
+            <span class="text-[11px] font-bold uppercase tracking-[.2em] opacity-50 mt-2 block">Point inspection</span>
+          </div>
+          <div data-reveal data-reveal-delay="270">
+            <span class="block font-display font-extrabold text-5xl md:text-6xl text-gradient-gold tabular-nums" data-count="98" data-suffix="%">0</span>
+            <span class="text-[11px] font-bold uppercase tracking-[.2em] opacity-50 mt-2 block">Would refer us</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================= PROCESS -->
+    <section class="py-24 md:py-32 bg-secondary dark:bg-[#0B0B0F] border-y border-primary/10 dark:border-white/10">
+      <div class="container mx-auto px-6 max-w-4xl">
+        <div class="text-center mb-14">
+          <div class="eyebrow mb-5" data-reveal><span class="dot"></span> How it works</div>
+          <h2 class="font-display font-extrabold text-4xl md:text-5xl uppercase tracking-[-0.02em] mb-4" data-reveal data-reveal-delay="80">
+            Acquisition <span class="text-gradient-gold">Process</span>
+          </h2>
+          <p class="text-primary/60 dark:text-secondary/60" data-reveal data-reveal-delay="140">A seamless journey from first consultation to delivery.</p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <div class="accordion-item" data-reveal>
+            <button class="accordion-trigger w-full px-6 py-5 flex items-center justify-between gap-4 text-left font-display font-bold text-lg md:text-xl uppercase tracking-tight">
+              <span><span class="text-accent mr-3 tabular-nums">01</span> The Consultation</span>
+              <i data-lucide="plus" class="w-5 h-5 shrink-0 transition-transform duration-300"></i>
+            </button>
+            <div class="accordion-content px-6">
+              <p class="py-6 text-sm leading-relaxed opacity-70 border-t border-primary/10 dark:border-white/10">
+                We begin with an in-depth discussion of your desires, driving habits and collection goals. Our experts
+                provide market insights and help narrow down the perfect marque and model for your portfolio.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item" data-reveal data-reveal-delay="80">
+            <button class="accordion-trigger w-full px-6 py-5 flex items-center justify-between gap-4 text-left font-display font-bold text-lg md:text-xl uppercase tracking-tight">
+              <span><span class="text-accent mr-3 tabular-nums">02</span> Procurement &amp; Inspection</span>
+              <i data-lucide="plus" class="w-5 h-5 shrink-0 transition-transform duration-300"></i>
+            </button>
+            <div class="accordion-content px-6">
+              <p class="py-6 text-sm leading-relaxed opacity-70 border-t border-primary/10 dark:border-white/10">
+                Once identified, the vehicle undergoes our rigorous 150-point master technician inspection. We review
+                service histories, verify provenance and confirm mechanical condition before extending an offer.
+              </p>
+            </div>
+          </div>
+
+          <div class="accordion-item" data-reveal data-reveal-delay="160">
+            <button class="accordion-trigger w-full px-6 py-5 flex items-center justify-between gap-4 text-left font-display font-bold text-lg md:text-xl uppercase tracking-tight">
+              <span><span class="text-accent mr-3 tabular-nums">03</span> White-Glove Delivery</span>
+              <i data-lucide="plus" class="w-5 h-5 shrink-0 transition-transform duration-300"></i>
+            </button>
+            <div class="accordion-content px-6">
+              <p class="py-6 text-sm leading-relaxed opacity-70 border-t border-primary/10 dark:border-white/10">
+                Your vehicle is detailed to concours standards and transported in our enclosed, climate-controlled
+                carriers. A specialist walks you through every feature at handover.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== TESTIMONIALS -->
+    <section class="py-24 md:py-32 bg-canvas dark:bg-primary mesh-bg overflow-hidden">
+      <div class="container mx-auto px-6 max-w-4xl">
+        <div class="text-center mb-12">
+          <div class="eyebrow mb-5" data-reveal><span class="dot"></span> Owners</div>
+          <h2 class="font-display font-extrabold text-4xl md:text-5xl uppercase tracking-[-0.02em]" data-reveal data-reveal-delay="80">
+            In their <span class="text-gradient-gold">words</span>
+          </h2>
+        </div>
+
+        <div data-carousel data-carousel-interval="7000" data-reveal data-reveal-delay="140">
+          <div class="carousel">
+            <div class="carousel__track">
+              <div class="carousel__slide">
+                <blockquote class="surface p-8 md:p-12 text-center">
+                  <div class="stars justify-center mb-6">
+                    <i data-lucide="star" class="w-4 h-4"></i><i data-lucide="star" class="w-4 h-4"></i>
+                    <i data-lucide="star" class="w-4 h-4"></i><i data-lucide="star" class="w-4 h-4"></i>
+                    <i data-lucide="star" class="w-4 h-4"></i>
+                  </div>
+                  <p class="font-display font-medium text-xl md:text-3xl leading-snug tracking-tight mb-8 balance">
+                    “They found a manual GT3 in the exact spec I had given up on. Six weeks later it was in my garage,
+                    detailed and documented to a standard I have never seen from a dealer.”
+                  </p>
+                  <footer class="text-[11px] font-bold uppercase tracking-[.2em] opacity-50">
+                    Daniel R. · Porsche 911 GT3
+                  </footer>
+                </blockquote>
+              </div>
+              <div class="carousel__slide">
+                <blockquote class="surface p-8 md:p-12 text-center">
+                  <div class="stars justify-center mb-6">
+                    <i data-lucide="star" class="w-4 h-4"></i><i data-lucide="star" class="w-4 h-4"></i>
+                    <i data-lucide="star" class="w-4 h-4"></i><i data-lucide="star" class="w-4 h-4"></i>
+                    <i data-lucide="star" class="w-4 h-4"></i>
+                  </div>
+                  <p class="font-display font-medium text-xl md:text-3xl leading-snug tracking-tight mb-8 balance">
+                    “The trade-in figure they quoted online was the figure I was paid. No renegotiation, no theatre.
+                    That alone made the whole process worth it.”
+                  </p>
+                  <footer class="text-[11px] font-bold uppercase tracking-[.2em] opacity-50">
+                    Priya M. · Mercedes-AMG G 63
+                  </footer>
+                </blockquote>
+              </div>
+              <div class="carousel__slide">
+                <blockquote class="surface p-8 md:p-12 text-center">
+                  <div class="stars justify-center mb-6">
+                    <i data-lucide="star" class="w-4 h-4"></i><i data-lucide="star" class="w-4 h-4"></i>
+                    <i data-lucide="star" class="w-4 h-4"></i><i data-lucide="star" class="w-4 h-4"></i>
+                    <i data-lucide="star" class="w-4 h-4"></i>
+                  </div>
+                  <p class="font-display font-medium text-xl md:text-3xl leading-snug tracking-tight mb-8 balance">
+                    “Third car from TVA. The concierge team collects it for service and leaves something interesting
+                    in its place. It has quietly become the reason I keep coming back.”
+                  </p>
+                  <footer class="text-[11px] font-bold uppercase tracking-[.2em] opacity-50">
+                    Marcus T. · BMW M4 Competition
+                  </footer>
+                </blockquote>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center gap-4 mt-8">
+            <button type="button" class="icon-btn" data-carousel-prev aria-label="Previous testimonial">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            </button>
+            <div class="carousel__dots !mt-0"></div>
+            <button type="button" class="icon-btn" data-carousel-next aria-label="Next testimonial">
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= CTA -->
+    <section class="relative py-24 md:py-32 overflow-hidden bg-primary spotlight">
+      <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+           alt="" class="absolute inset-0 w-full h-full object-cover opacity-20">
+      <div class="absolute inset-0 bg-gradient-to-r from-primary via-primary/80 to-primary/40"></div>
+      <div class="container mx-auto px-6 relative z-10 text-secondary">
+        <div class="max-w-2xl">
+          <h2 class="font-display font-extrabold text-4xl md:text-6xl uppercase tracking-[-0.02em] leading-[0.95] mb-6 balance" data-reveal>
+            Ready for the <span class="text-gradient-gold">right one</span>?
+          </h2>
+          <p class="text-white/60 text-lg mb-9 max-w-lg" data-reveal data-reveal-delay="90">
+            Book a private viewing at the showroom, or tell us what you are hunting for and we will go and find it.
+          </p>
+          <div class="flex flex-wrap gap-4" data-reveal data-reveal-delay="160">
+            <a href="contact.html" class="btn btn-primary" data-magnetic="8">
+              <i data-lucide="calendar" class="w-4 h-4"></i> Book a viewing
+            </a>
+            <a href="inventory.html" class="btn btn-on-dark" data-magnetic="8">Browse inventory</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================== FOOTER -->
+  <footer class="bg-primary text-secondary border-t border-white/10 pt-20 pb-8">
+    <div class="container mx-auto px-6">
+
+      <div class="surface !bg-white/5 !border-white/10 p-8 md:p-10 mb-16 grid md:grid-cols-2 gap-8 items-center" data-reveal>
+        <div>
+          <h3 class="font-display font-bold text-2xl md:text-3xl uppercase tracking-tight mb-2">New arrivals, first</h3>
+          <p class="text-white/50 text-sm">One email when something exceptional lands. Nothing else.</p>
+        </div>
+        <form data-newsletter class="flex gap-3">
+          <label class="sr-only" for="nl-email">Email address</label>
+          <input id="nl-email" type="email" required placeholder="you@example.com"
+                 class="field !bg-white/10 !border-white/15 !text-white">
+          <button type="submit" class="btn btn-primary shrink-0">Join</button>
+        </form>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-10 mb-14">
+        <div class="col-span-2 md:col-span-1">
+          <a href="index.html" class="text-2xl font-display font-extrabold uppercase tracking-tight mb-4 inline-block">
+            TVA<span class="text-gradient-gold">MOTORS</span>
+          </a>
+          <p class="text-white/50 text-sm max-w-xs leading-relaxed">
+            Elevating the automotive experience through uncompromising standards and exceptional vehicles.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-[11px] font-bold uppercase tracking-[.2em] text-white/40 mb-4">Explore</h4>
+          <ul class="space-y-3 text-sm text-white/70">
+            <li><a href="inventory.html" class="hover:text-accent transition">Inventory</a></li>
+            <li><a href="financing.html" class="hover:text-accent transition">Financing</a></li>
+            <li><a href="about.html" class="hover:text-accent transition">About</a></li>
+            <li><a href="contact.html" class="hover:text-accent transition">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-[11px] font-bold uppercase tracking-[.2em] text-white/40 mb-4">Legal</h4>
+          <ul class="space-y-3 text-sm text-white/70">
+            <li><a href="#" class="hover:text-accent transition">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-accent transition">Terms of Service</a></li>
+            <li><a href="#" class="hover:text-accent transition">Accessibility</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-[11px] font-bold uppercase tracking-[.2em] text-white/40 mb-4">Connect</h4>
+          <div class="flex gap-3">
+            <a href="#" class="icon-btn !border-white/15 !text-white/70 hover:!text-accent" aria-label="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+            <a href="#" class="icon-btn !border-white/15 !text-white/70 hover:!text-accent" aria-label="Facebook"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M18 2h-3a5 5 0 0 0 -5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+            <a href="#" class="icon-btn !border-white/15 !text-white/70 hover:!text-accent" aria-label="Twitter"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider !bg-white/10 mb-6"></div>
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-white/35">
+        <span>&copy; 2026 TVA Motors. All rights reserved.</span>
+        <span>Built for people who care how it drives.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/interactive.js"></script>
+</body>
+</html>

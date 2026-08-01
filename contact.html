@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | TVA Motors</title>
+  <meta name="description" content="Book a private viewing, request a test drive, or ask our specialists about the TVA Motors collection.">
+  <meta name="theme-color" content="#0A0A0B">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-canvas text-primary dark:bg-primary dark:text-secondary font-body antialiased transition-colors duration-300">
+
+  <div id="preloader">
+    <div class="preloader-logo">TVA<span style="color:#EAB308">MOTORS</span></div>
+    <div class="preloader-bar"><div class="preloader-progress" id="preloader-progress"></div></div>
+    <div class="preloader-hint">Connecting you</div>
+  </div>
+
+  <header class="site-nav fixed top-6 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl z-[9995] glass rounded-full">
+    <div class="px-5 sm:px-7 h-16 flex items-center justify-between gap-6">
+      <a href="index.html" class="text-xl font-display font-extrabold tracking-tight uppercase shrink-0">
+        TVA<span class="text-gradient-gold">MOTORS</span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-8 text-sm">
+        <a href="index.html" class="nav-link font-semibold">Home</a>
+        <a href="about.html" class="nav-link font-semibold">About</a>
+        <a href="inventory.html" class="nav-link font-semibold">Inventory</a>
+        <a href="financing.html" class="nav-link font-semibold">Financing</a>
+        <a href="contact.html" class="nav-link font-semibold">Contact</a>
+      </nav>
+      <div class="hidden lg:flex items-center gap-2 shrink-0">
+        <a href="inventory.html" class="icon-btn relative" aria-label="Saved vehicles">
+          <i data-lucide="heart" class="w-4 h-4"></i>
+          <span data-saved-count class="absolute -top-1 -right-1 min-w-[1.1rem] h-[1.1rem] px-1 grid place-items-center rounded-full bg-accent text-primary text-[10px] font-bold">0</span>
+        </a>
+        <button class="theme-toggle icon-btn" type="button">
+          <i data-lucide="sun" class="icon-sun hidden w-4 h-4"></i>
+          <i data-lucide="moon" class="icon-moon w-4 h-4"></i>
+        </button>
+        <a href="login.html" class="btn btn-primary btn-sm" data-magnetic="6">Sign In</a>
+      </div>
+      <button id="nav-open" class="lg:hidden icon-btn" aria-label="Open menu"><i data-lucide="menu" class="w-5 h-5"></i></button>
+    </div>
+  </header>
+
+  <div id="nav-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[9996] hidden opacity-0 transition-opacity duration-300"></div>
+
+  <div id="nav-drawer" class="fixed top-0 left-0 h-full w-[82%] max-w-sm bg-canvas dark:bg-primary z-[9997] -translate-x-full transition-transform duration-500 ease-smooth shadow-2xl flex flex-col">
+    <div class="p-6 flex justify-between items-center border-b border-primary/10 dark:border-white/10">
+      <span class="text-xl font-display font-extrabold uppercase tracking-tight">TVA<span class="text-gradient-gold">MOTORS</span></span>
+      <button id="nav-close" class="icon-btn" aria-label="Close menu"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <nav class="flex flex-col p-6 gap-5 flex-grow">
+      <a href="index.html" class="font-display text-2xl font-bold uppercase tracking-tight">Home</a>
+      <a href="about.html" class="font-display text-2xl font-bold uppercase tracking-tight">About</a>
+      <a href="inventory.html" class="font-display text-2xl font-bold uppercase tracking-tight">Inventory</a>
+      <a href="financing.html" class="font-display text-2xl font-bold uppercase tracking-tight">Financing</a>
+      <a href="contact.html" class="font-display text-2xl font-bold uppercase tracking-tight">Contact</a>
+      <a href="login.html" class="font-display text-2xl font-bold uppercase tracking-tight text-accent mt-auto">Sign In</a>
+    </nav>
+    <div class="p-6 border-t border-primary/10 dark:border-white/10 flex justify-between items-center">
+      <span class="text-[11px] font-bold uppercase tracking-[.18em] opacity-60">Appearance</span>
+      <button class="theme-toggle icon-btn" type="button">
+        <i data-lucide="sun" class="icon-sun hidden w-4 h-4"></i>
+        <i data-lucide="moon" class="icon-moon w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
+
+  <main class="pt-36 pb-28 mesh-bg">
+    <div class="container mx-auto px-6">
+
+      <div class="max-w-2xl mb-14">
+        <div class="eyebrow mb-5" data-reveal><span class="dot"></span> Replies within one business day</div>
+        <h1 class="font-display font-extrabold text-4xl md:text-6xl uppercase tracking-[-0.03em] leading-[0.95] mb-4" data-reveal data-reveal-delay="80">
+          Let's <span class="text-gradient-gold">talk</span>
+        </h1>
+        <p class="text-primary/60 dark:text-secondary/60 balance" data-reveal data-reveal-delay="140">
+          Book a private viewing, arrange a test drive, or brief our sourcing team on exactly what you are hunting for.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-10 lg:gap-14">
+
+        <!-- ================================================= Form -->
+        <div class="surface p-6 md:p-10" data-reveal>
+          <form data-ajax-form="Message sent — a specialist will be in touch within one business day.">
+            <div class="mb-8">
+              <span class="field-label">What can we help with?</span>
+              <div class="flex flex-wrap gap-2" data-chip-single>
+                <button type="button" class="chip is-active">Book a viewing</button>
+                <button type="button" class="chip">Test drive</button>
+                <button type="button" class="chip">Source a vehicle</button>
+                <button type="button" class="chip">Trade-in</button>
+                <button type="button" class="chip">Something else</button>
+              </div>
+            </div>
+
+            <div class="space-y-6">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label class="field-label" for="c-first">First name</label>
+                  <input id="c-first" type="text" required class="field" autocomplete="given-name">
+                </div>
+                <div>
+                  <label class="field-label" for="c-last">Last name</label>
+                  <input id="c-last" type="text" required class="field" autocomplete="family-name">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label class="field-label" for="c-email">Email address</label>
+                  <input id="c-email" type="email" required class="field" autocomplete="email">
+                </div>
+                <div>
+                  <label class="field-label" for="c-phone">Phone <span class="opacity-40 normal-case tracking-normal font-medium">(optional)</span></label>
+                  <input id="c-phone" type="tel" class="field" autocomplete="tel">
+                </div>
+              </div>
+
+              <div>
+                <label class="field-label" for="c-vehicle">Vehicle of interest <span class="opacity-40 normal-case tracking-normal font-medium">(optional)</span></label>
+                <select id="c-vehicle" class="field">
+                  <option value="">No specific vehicle yet</option>
+                  <option>2023 Porsche 911 Carrera</option>
+                  <option>2022 Mercedes-Benz G 63 AMG</option>
+                  <option>2024 BMW M4 Competition</option>
+                  <option>2021 Audi RS6 Avant</option>
+                  <option>2023 Porsche 718 Cayman GT4</option>
+                  <option>2021 Lamborghini Huracán EVO</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="field-label" for="c-message">Message</label>
+                <textarea id="c-message" rows="5" required class="field resize-y" placeholder="Tell us the specification, colourway or timeline you have in mind…"></textarea>
+              </div>
+
+              <label class="flex items-start gap-3 text-sm opacity-70 cursor-pointer">
+                <input type="checkbox" class="mt-1 accent-accent w-4 h-4">
+                <span>Send me an email when a vehicle matching my brief arrives.</span>
+              </label>
+
+              <button type="submit" class="btn btn-primary w-full sm:w-auto" data-magnetic="6">
+                <i data-lucide="send" class="w-4 h-4"></i> Send message
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- ================================================= Details -->
+        <div class="space-y-6">
+
+          <div class="surface p-7" data-reveal="right">
+            <h2 class="font-display font-bold text-xl mb-6 flex items-center gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-accent"></i> Showroom
+            </h2>
+            <div class="space-y-5">
+              <div class="flex items-start gap-4">
+                <span class="icon-btn shrink-0 pointer-events-none"><i data-lucide="map-pin" class="w-4 h-4 text-accent"></i></span>
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-[.16em] opacity-45 mb-1">Address</p>
+                  <p class="font-semibold leading-snug">1000 Luxury Way<br>Beverly Hills, CA 90210</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <span class="icon-btn shrink-0 pointer-events-none"><i data-lucide="phone" class="w-4 h-4 text-accent"></i></span>
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-[.16em] opacity-45 mb-1">Phone</p>
+                  <a href="tel:+13105550199" class="font-semibold hover:text-accent transition">+1 (310) 555-0199</a>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <span class="icon-btn shrink-0 pointer-events-none"><i data-lucide="mail" class="w-4 h-4 text-accent"></i></span>
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-[.16em] opacity-45 mb-1">Email</p>
+                  <a href="mailto:concierge@tvamotors.com" class="font-semibold hover:text-accent transition break-all">concierge@tvamotors.com</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface p-7" data-reveal="right" data-reveal-delay="90">
+            <h2 class="font-display font-bold text-xl mb-6 flex items-center gap-2">
+              <i data-lucide="clock" class="w-4 h-4 text-accent"></i> Hours
+            </h2>
+            <div class="space-y-1">
+              <div class="flex justify-between py-2.5 border-b border-primary/5 dark:border-white/5">
+                <span class="text-sm opacity-55">Monday – Friday</span><span class="font-semibold text-sm">9:00 – 19:00</span>
+              </div>
+              <div class="flex justify-between py-2.5 border-b border-primary/5 dark:border-white/5">
+                <span class="text-sm opacity-55">Saturday</span><span class="font-semibold text-sm">10:00 – 18:00</span>
+              </div>
+              <div class="flex justify-between py-2.5">
+                <span class="text-sm opacity-55">Sunday</span><span class="font-semibold text-sm text-accent">By appointment</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface overflow-hidden group hover-lift" data-reveal="right" data-reveal-delay="180">
+            <div class="relative h-56 bg-primary">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3304.4533038580665!2d-118.40292868478415!3d34.07026368060012!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2bc0bc7c76899%3A0xe54ef9a5ed6f1aa9!2sBeverly%20Hills%2C%20CA!5e0!3m2!1sen!2sus!4v1680000000000!5m2!1sen!2sus" 
+                      class="w-full h-full border-0 opacity-70 group-hover:opacity-100 transition-opacity duration-500" 
+                      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent pointer-events-none"></div>
+              <div class="absolute bottom-0 left-0 right-0 p-6 pointer-events-none">
+                <p class="text-[10px] font-bold uppercase tracking-[.18em] text-accent mb-1">Beverly Hills</p>
+                <p class="font-display font-bold text-lg text-white">Visit the showroom</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface !bg-accent/10 !border-accent/30 p-7" data-reveal="right" data-reveal-delay="240">
+            <div class="flex items-start gap-4">
+              <i data-lucide="sparkles" class="w-5 h-5 text-accent shrink-0 mt-0.5"></i>
+              <div>
+                <p class="font-display font-bold mb-1">Cannot find your spec?</p>
+                <p class="text-sm opacity-70 leading-relaxed">
+                  Our sourcing desk works a global network. Give us the brief and we will report back within a week.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-primary text-secondary border-t border-white/10 pt-16 pb-8">
+    <div class="container mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-10 mb-12">
+        <div class="col-span-2 md:col-span-1">
+          <a href="index.html" class="text-2xl font-display font-extrabold uppercase tracking-tight mb-4 inline-block">
+            TVA<span class="text-gradient-gold">MOTORS</span>
+          </a>
+          <p class="text-white/50 text-sm max-w-xs leading-relaxed">Elevating the automotive experience through uncompromising standards and exceptional vehicles.</p>
+        </div>
+        <div>
+          <h4 class="text-[11px] font-bold uppercase tracking-[.2em] text-white/40 mb-4">Explore</h4>
+          <ul class="space-y-3 text-sm text-white/70">
+            <li><a href="inventory.html" class="hover:text-accent transition">Inventory</a></li>
+            <li><a href="financing.html" class="hover:text-accent transition">Financing</a></li>
+            <li><a href="about.html" class="hover:text-accent transition">About</a></li>
+            <li><a href="contact.html" class="hover:text-accent transition">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-[11px] font-bold uppercase tracking-[.2em] text-white/40 mb-4">Legal</h4>
+          <ul class="space-y-3 text-sm text-white/70">
+            <li><a href="#" class="hover:text-accent transition">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-accent transition">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-[11px] font-bold uppercase tracking-[.2em] text-white/40 mb-4">Connect</h4>
+          <div class="flex gap-3">
+            <a href="#" class="icon-btn !border-white/15 !text-white/70 hover:!text-accent" aria-label="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+            <a href="#" class="icon-btn !border-white/15 !text-white/70 hover:!text-accent" aria-label="Facebook"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M18 2h-3a5 5 0 0 0 -5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+            <a href="#" class="icon-btn !border-white/15 !text-white/70 hover:!text-accent" aria-label="Twitter"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="divider !bg-white/10 mb-6"></div>
+      <div class="text-center text-xs text-white/35">&copy; 2026 TVA Motors. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/interactive.js"></script>
+</body>
+</html>

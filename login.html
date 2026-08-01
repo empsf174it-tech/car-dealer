@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In | TVA Motors</title>
+  <meta name="description" content="Sign in to your TVA Motors account to view saved vehicles and manage your enquiries.">
+  <meta name="theme-color" content="#0A0A0B">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-primary text-secondary font-body antialiased min-h-screen flex items-center justify-center py-16">
+
+  <div id="preloader">
+    <div class="preloader-logo">TVA<span style="color:#EAB308">MOTORS</span></div>
+    <div class="preloader-bar"><div class="preloader-progress" id="preloader-progress"></div></div>
+    <div class="preloader-hint">Welcome back</div>
+  </div>
+
+  <!-- Backdrop -->
+  <div class="fixed inset-0 z-0 spotlight">
+    <img src="https://images.unsplash.com/photo-1503376712394-6d9b32938e55?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+         alt="" class="w-full h-full object-cover opacity-35">
+    <div class="absolute inset-0 bg-gradient-to-br from-primary via-primary/85 to-primary/70"></div>
+  </div>
+
+  <main class="relative z-10 w-full max-w-md px-6">
+    <div class="glass rounded-xl p-8 sm:p-10 edge-glow" data-reveal="scale">
+      <div class="text-center mb-8">
+        <a href="index.html" class="text-2xl font-display font-extrabold uppercase tracking-tight inline-block mb-6">
+          TVA<span class="text-gradient-gold">MOTORS</span>
+        </a>
+        <h1 class="font-display font-extrabold text-3xl uppercase tracking-[-0.02em] mb-2">Welcome back</h1>
+        <p class="text-sm text-white/55">Sign in to reach your saved vehicles and enquiries.</p>
+      </div>
+
+      <form data-ajax-form="Signed in — taking you to the collection." data-ajax-redirect="inventory.html" class="space-y-5">
+        <div>
+          <label class="field-label !text-white/50" for="email">Email address</label>
+          <input type="email" id="email" required autocomplete="email"
+                 class="field !bg-white/10 !border-white/15 !text-white" placeholder="you@example.com">
+        </div>
+
+        <div>
+          <div class="flex justify-between items-baseline mb-2">
+            <label class="field-label !mb-0 !text-white/50" for="password">Password</label>
+            <a href="#" class="text-[11px] font-semibold text-accent hover:underline">Forgot?</a>
+          </div>
+          <div class="relative">
+            <input type="password" id="password" required autocomplete="current-password"
+                   class="field !bg-white/10 !border-white/15 !text-white !pr-12" placeholder="••••••••">
+            <button type="button" data-toggle-password="password"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 text-white/50 hover:text-accent transition"
+                    aria-label="Show password">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <label class="flex items-center gap-3 text-sm text-white/60 cursor-pointer">
+          <input type="checkbox" class="accent-accent w-4 h-4"> Keep me signed in
+        </label>
+
+        <button type="submit" class="btn btn-primary w-full">
+          Sign in <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </form>
+
+      <div class="flex items-center gap-4 my-7">
+        <span class="h-px flex-1 bg-white/15"></span>
+        <span class="text-[10px] font-bold uppercase tracking-[.2em] text-white/35">or</span>
+        <span class="h-px flex-1 bg-white/15"></span>
+      </div>
+
+      <a href="inventory.html" class="btn btn-on-dark w-full">Continue as guest</a>
+
+      <p class="mt-8 text-center text-sm text-white/55">
+        No account yet? <a href="register.html" class="text-accent font-semibold hover:underline">Create one</a>
+      </p>
+    </div>
+
+    <a href="index.html" class="mt-6 flex items-center justify-center gap-2 text-[11px] font-bold uppercase tracking-[.16em] text-white/40 hover:text-accent transition">
+      <i data-lucide="arrow-left" class="w-3 h-3"></i> Back to home
+    </a>
+  </main>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/interactive.js"></script>
+</body>
+</html>
