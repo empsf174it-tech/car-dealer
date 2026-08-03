@@ -6,6 +6,9 @@
   <title>About | TVA Motors</title>
   <meta name="description" content="A commitment to automotive perfection since 1989. Meet the curators behind the TVA Motors collection.">
   <meta name="theme-color" content="#0A0A0B">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/favicon-180.png">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="assets/js/tailwind-config.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,12 +86,12 @@
              class="w-full h-full object-cover opacity-40 will-change-transform">
         <div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/60 to-primary/70"></div>
       </div>
-      <div class="container mx-auto px-6 relative z-10 text-secondary pt-40 pb-16">
+      <div class="container mx-auto px-6 relative z-10 text-secondary text-center pt-40 pb-16">
         <div class="eyebrow !border-white/20 !text-white/70 !bg-white/5 mb-6" data-reveal><span class="dot"></span> Est. 1989</div>
         <h1 class="font-display font-extrabold text-[clamp(2.75rem,8vw,7rem)] uppercase tracking-[-0.03em] leading-[0.86] mb-6" data-split>
           Our<br><span class="text-gradient-gold">Heritage</span>
         </h1>
-        <p class="text-white/60 text-lg max-w-xl balance" data-reveal data-reveal-delay="400">
+        <p class="text-white/60 text-lg max-w-xl mx-auto balance" data-reveal data-reveal-delay="400">
           Thirty-seven years of treating cars as objects worth getting right — and owners as people worth
           getting to know.
         </p>
@@ -155,21 +158,21 @@
     <section class="py-20 md:py-24 border-y border-primary/10 dark:border-white/10 bg-secondary dark:bg-[#0B0B0F]">
       <div class="container mx-auto px-6">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-y-12 gap-x-6 text-center">
-          <div data-reveal>
-            <span class="block font-display font-extrabold text-5xl md:text-6xl text-gradient-gold tabular-nums" data-count="1989" data-group="false">0</span>
-            <span class="text-[11px] font-bold uppercase tracking-[.2em] opacity-50 mt-2 block">Established</span>
+          <div class="milestone" data-reveal>
+            <span class="milestone__value block font-display font-extrabold text-5xl md:text-6xl text-gradient-gold tabular-nums" data-count="1989" data-group="false">0</span>
+            <span class="milestone__label text-[11px] font-bold uppercase tracking-[.2em] opacity-50 mt-2 block">Established</span>
           </div>
-          <div data-reveal data-reveal-delay="90">
-            <span class="block font-display font-extrabold text-5xl md:text-6xl text-gradient-gold tabular-nums" data-count="2500" data-suffix="+">0</span>
-            <span class="text-[11px] font-bold uppercase tracking-[.2em] opacity-50 mt-2 block">Vehicles delivered</span>
+          <div class="milestone" data-reveal data-reveal-delay="90">
+            <span class="milestone__value block font-display font-extrabold text-5xl md:text-6xl text-gradient-gold tabular-nums" data-count="2500" data-suffix="+">0</span>
+            <span class="milestone__label text-[11px] font-bold uppercase tracking-[.2em] opacity-50 mt-2 block">Vehicles delivered</span>
           </div>
-          <div data-reveal data-reveal-delay="180">
-            <span class="block font-display font-extrabold text-5xl md:text-6xl text-gradient-gold tabular-nums" data-count="150">0</span>
-            <span class="text-[11px] font-bold uppercase tracking-[.2em] opacity-50 mt-2 block">Point inspection</span>
+          <div class="milestone" data-reveal data-reveal-delay="180">
+            <span class="milestone__value block font-display font-extrabold text-5xl md:text-6xl text-gradient-gold tabular-nums" data-count="150">0</span>
+            <span class="milestone__label text-[11px] font-bold uppercase tracking-[.2em] opacity-50 mt-2 block">Point inspection</span>
           </div>
-          <div data-reveal data-reveal-delay="270">
-            <span class="block font-display font-extrabold text-5xl md:text-6xl text-gradient-gold tabular-nums" data-count="15" data-suffix="">0</span>
-            <span class="text-[11px] font-bold uppercase tracking-[.2em] opacity-50 mt-2 block">Master technicians</span>
+          <div class="milestone" data-reveal data-reveal-delay="270">
+            <span class="milestone__value block font-display font-extrabold text-5xl md:text-6xl text-gradient-gold tabular-nums" data-count="15" data-suffix="">0</span>
+            <span class="milestone__label text-[11px] font-bold uppercase tracking-[.2em] opacity-50 mt-2 block">Master technicians</span>
           </div>
         </div>
       </div>
@@ -186,29 +189,29 @@
         </div>
 
         <ol class="relative border-l border-primary/10 dark:border-white/10 ml-2 space-y-10">
-          <li class="pl-8 relative" data-reveal>
-            <span class="absolute -left-[6px] top-2 w-[11px] h-[11px] rounded-full bg-accent"></span>
-            <p class="text-[11px] font-bold uppercase tracking-[.16em] text-accent mb-1">1989</p>
-            <p class="font-display font-bold text-xl mb-1">A single unit in Beverly Hills</p>
-            <p class="text-sm opacity-65 leading-relaxed">Founded with four cars, one lift and a conviction that provenance matters more than volume.</p>
+          <li class="tl-item pl-8 pr-4 py-3 relative" data-reveal>
+            <span class="tl-item__dot absolute -left-[6px] top-5 w-[11px] h-[11px] rounded-full bg-accent"></span>
+            <p class="tl-item__year text-[11px] font-bold uppercase tracking-[.16em] text-accent mb-1">1989</p>
+            <p class="tl-item__title font-display font-bold text-xl mb-1">A single unit in Beverly Hills</p>
+            <p class="tl-item__text text-sm opacity-65 leading-relaxed">Founded with four cars, one lift and a conviction that provenance matters more than volume.</p>
           </li>
-          <li class="pl-8 relative" data-reveal data-reveal-delay="80">
-            <span class="absolute -left-[6px] top-2 w-[11px] h-[11px] rounded-full bg-primary/25 dark:bg-white/25"></span>
-            <p class="text-[11px] font-bold uppercase tracking-[.16em] opacity-50 mb-1">2004</p>
-            <p class="font-display font-bold text-xl mb-1">The 150-point inspection</p>
-            <p class="text-sm opacity-65 leading-relaxed">We formalised our preparation standard, refusing anything that could not pass it without remedial work.</p>
+          <li class="tl-item pl-8 pr-4 py-3 relative" data-reveal data-reveal-delay="80">
+            <span class="tl-item__dot absolute -left-[6px] top-5 w-[11px] h-[11px] rounded-full bg-primary/25 dark:bg-white/25"></span>
+            <p class="tl-item__year text-[11px] font-bold uppercase tracking-[.16em] opacity-50 mb-1">2004</p>
+            <p class="tl-item__title font-display font-bold text-xl mb-1">The 150-point inspection</p>
+            <p class="tl-item__text text-sm opacity-65 leading-relaxed">We formalised our preparation standard, refusing anything that could not pass it without remedial work.</p>
           </li>
-          <li class="pl-8 relative" data-reveal data-reveal-delay="160">
-            <span class="absolute -left-[6px] top-2 w-[11px] h-[11px] rounded-full bg-primary/25 dark:bg-white/25"></span>
-            <p class="text-[11px] font-bold uppercase tracking-[.16em] opacity-50 mb-1">2013</p>
-            <p class="font-display font-bold text-xl mb-1">Global sourcing desk</p>
-            <p class="text-sm opacity-65 leading-relaxed">A dedicated team began hunting specific chassis for clients rather than waiting for stock to appear.</p>
+          <li class="tl-item pl-8 pr-4 py-3 relative" data-reveal data-reveal-delay="160">
+            <span class="tl-item__dot absolute -left-[6px] top-5 w-[11px] h-[11px] rounded-full bg-primary/25 dark:bg-white/25"></span>
+            <p class="tl-item__year text-[11px] font-bold uppercase tracking-[.16em] opacity-50 mb-1">2013</p>
+            <p class="tl-item__title font-display font-bold text-xl mb-1">Global sourcing desk</p>
+            <p class="tl-item__text text-sm opacity-65 leading-relaxed">A dedicated team began hunting specific chassis for clients rather than waiting for stock to appear.</p>
           </li>
-          <li class="pl-8 relative" data-reveal data-reveal-delay="240">
-            <span class="absolute -left-[6px] top-2 w-[11px] h-[11px] rounded-full bg-primary/25 dark:bg-white/25"></span>
-            <p class="text-[11px] font-bold uppercase tracking-[.16em] opacity-50 mb-1">2026</p>
-            <p class="font-display font-bold text-xl mb-1">Concierge ownership</p>
-            <p class="text-sm opacity-65 leading-relaxed">Collection, servicing, storage and track access — handled end to end for every car we sell.</p>
+          <li class="tl-item pl-8 pr-4 py-3 relative" data-reveal data-reveal-delay="240">
+            <span class="tl-item__dot absolute -left-[6px] top-5 w-[11px] h-[11px] rounded-full bg-primary/25 dark:bg-white/25"></span>
+            <p class="tl-item__year text-[11px] font-bold uppercase tracking-[.16em] opacity-50 mb-1">2026</p>
+            <p class="tl-item__title font-display font-bold text-xl mb-1">Concierge ownership</p>
+            <p class="tl-item__text text-sm opacity-65 leading-relaxed">Collection, servicing, storage and track access — handled end to end for every car we sell.</p>
           </li>
         </ol>
       </div>

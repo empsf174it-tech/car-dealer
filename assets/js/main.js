@@ -92,8 +92,12 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ----------------------------------------------------------- theme toggle */
 
   // The dark class itself is set in tailwind-config.js during head parsing;
-  // here we only keep the toggle icons in sync.
-  const themeToggles = document.querySelectorAll('.theme-toggle');
+  // here we only keep the toggle icons in sync. Pages that pin their theme with
+  // data-force-theme (the auth pages) get no toggle at all.
+  const forcedTheme = document.documentElement.hasAttribute('data-force-theme');
+  const themeToggles = forcedTheme
+    ? []
+    : document.querySelectorAll('.theme-toggle');
 
   const updateIcons = () => {
     const isDark = document.documentElement.classList.contains('dark');

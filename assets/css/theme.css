@@ -988,6 +988,59 @@ input[type='range']::-moz-range-thumb {
 }
 
 /* --------------------------------------------------------------------------
+   Milestones — stat counters and timeline (about page)
+   -------------------------------------------------------------------------- */
+
+.milestone {
+  padding: 1.5rem 1rem;
+  border-radius: 1.125rem;
+  border: 1px solid transparent;
+  cursor: default;
+  transition: transform .5s var(--ease), border-color .5s, background-color .5s,
+              box-shadow .5s var(--ease);
+}
+.milestone:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--gold) 38%, transparent);
+  background: color-mix(in srgb, var(--gold) 6%, transparent);
+  box-shadow: 0 22px 48px -24px rgba(234, 179, 8, .6);
+}
+
+.milestone__value { transition: transform .5s var(--ease); }
+.milestone:hover .milestone__value { transform: scale(1.07); }
+
+.milestone__label { transition: opacity .4s, color .4s; }
+.milestone:hover .milestone__label { opacity: 1; color: var(--gold); }
+
+/* Timeline entries */
+.tl-item {
+  border-radius: .875rem;
+  transition: background-color .45s, box-shadow .45s var(--ease);
+}
+.tl-item:hover {
+  background: color-mix(in srgb, var(--gold) 6%, transparent);
+  box-shadow: inset 2px 0 0 var(--gold), 0 18px 42px -28px rgba(234, 179, 8, .7);
+}
+
+.tl-item__dot {
+  transition: transform .45s var(--ease), background-color .45s,
+              box-shadow .45s var(--ease);
+}
+.tl-item:hover .tl-item__dot {
+  background: var(--gold);
+  transform: scale(1.5);
+  box-shadow: 0 0 0 5px rgba(234, 179, 8, .18);
+}
+
+.tl-item__year,
+.tl-item__title { transition: color .4s, opacity .4s; }
+.tl-item:hover .tl-item__year { color: var(--gold); opacity: 1; }
+.tl-item:hover .tl-item__title { color: var(--gold); }
+
+.tl-item__text { transition: opacity .4s; }
+.tl-item:hover .tl-item__text { opacity: .85; }
+
+/* --------------------------------------------------------------------------
    Custom cursor (fine pointers only)
    -------------------------------------------------------------------------- */
 

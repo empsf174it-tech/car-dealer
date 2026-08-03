@@ -5,13 +5,22 @@
  */
 
 /* Apply the stored colour scheme while still in <head> so the first paint is
-   already correct — otherwise dark-mode users get a white flash. */
+   already correct — otherwise dark-mode users get a white flash.
+
+   A page can opt out of the toggle entirely with data-force-theme on <html>
+   (the auth pages are dark-only, since their panels sit on dark photography). */
 (function () {
+  var root = document.documentElement;
+  var forced = root.getAttribute('data-force-theme');
+  if (forced) {
+    root.classList.toggle('dark', forced === 'dark');
+    return;
+  }
   try {
     var stored = localStorage.getItem('theme');
     var dark = stored === 'dark' ||
       (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    document.documentElement.classList.toggle('dark', dark);
+    root.classList.toggle('dark', dark);
   } catch (e) { /* storage blocked */ }
 })();
 
