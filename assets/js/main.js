@@ -33,8 +33,10 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ------------------------------------------------------------ active nav */
 
   const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+  // A vehicle page has no nav entry of its own — it belongs under Inventory.
+  const navPath = currentPath === 'vehicle-detail.html' ? 'inventory.html' : currentPath;
   document.querySelectorAll('header nav a, #nav-drawer nav a').forEach((link) => {
-    if (link.getAttribute('href') === currentPath) link.classList.add('is-active');
+    if (link.getAttribute('href') === navPath) link.classList.add('is-active');
   });
 
   /* ---------------------------------------------------------- mobile drawer */

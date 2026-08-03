@@ -84,6 +84,12 @@
       <a href="inventory.html" class="font-display text-2xl font-bold uppercase tracking-tight">Inventory</a>
       <a href="financing.html" class="font-display text-2xl font-bold uppercase tracking-tight">Financing</a>
       <a href="contact.html" class="font-display text-2xl font-bold uppercase tracking-tight">Contact</a>
+      <a href="inventory.html#results" class="mt-3 pt-5 border-t border-primary/10 dark:border-white/10 flex items-center justify-between gap-3">
+        <span class="font-display text-2xl font-bold uppercase tracking-tight flex items-center gap-3">
+          <i data-lucide="heart" class="w-5 h-5 text-accent"></i> Wishlist
+        </span>
+        <span data-saved-count class="min-w-[1.75rem] h-7 px-2 grid place-items-center rounded-full bg-accent/15 text-accent text-xs font-bold">0</span>
+      </a>
       <a href="login.html" class="font-display text-2xl font-bold uppercase tracking-tight text-accent mt-auto">Sign In</a>
     </nav>
     <div class="p-6 border-t border-primary/10 dark:border-white/10 flex justify-between items-center">
@@ -208,7 +214,7 @@
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
           <!-- Vehicle 1 -->
           <article data-vehicle data-id="porsche-911" data-name="2023 Porsche 911" data-trim="Carrera"
@@ -283,7 +289,7 @@
                    data-zero="3.4 s" data-drive="All-Wheel Drive" data-engine="3.0L Twin-Turbo I6"
                    data-img="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
                    data-href="vehicle-detail.html"
-                   class="vcard flex flex-col" data-tilt="5" data-reveal data-reveal-delay="220">
+                   class="vcard flex flex-col md:col-span-2 md:w-[calc(50%-12px)] md:mx-auto lg:col-span-1 lg:w-auto" data-tilt="5" data-reveal data-reveal-delay="220">
             <a href="vehicle-detail.html" class="absolute inset-0 z-10" aria-label="View 2024 BMW M4 Competition"></a>
             <div class="vcard__media h-60">
               <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="2024 BMW M4 Competition">

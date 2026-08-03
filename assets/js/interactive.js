@@ -429,7 +429,7 @@
   /* ------------------------------------------------------------- compare */
 
   var COMPARE_KEY = 'tva:compare';
-  var COMPARE_MAX = 3;
+  var COMPARE_MAX = 2;
   var tray;
 
   // Full vehicle snapshots are stored, not just ids, so a shortlist built on the
@@ -614,6 +614,8 @@
     });
 
     if (allCards().length) { paintSaved(); paintCompare(); }
+    // Pages without vehicle cards still show the saved counter in the nav/drawer.
+    else { $$('[data-saved-count]').forEach(function (el) { el.textContent = savedList().length; }); }
   }
 
   /* ---------------------------------------------------- inventory filtering */
