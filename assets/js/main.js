@@ -163,11 +163,25 @@ document.addEventListener('DOMContentLoaded', () => {
   if (parallaxLayers.length && !reduceMotion) {
     let ticking = false;
     const render = () => {
-      const y = window.scrollY;
+      const viewport = window.innerHeight;
       parallaxLayers.forEach((layer) => {
         const speed = parseFloat(layer.getAttribute('data-parallax')) || 0.25;
-        const scale = layer.getAttribute('data-parallax-scale') || '1.12';
-        layer.style.transform = `translate3d(0, -${y * speed}px, 0) scale(${scale})`;
+        const scale = parseFloat(layer.getAttribute('data-parallax-scale')) || 1.12;
+        const frame = (layer.parentElement || layer).getBoundingClientRect();
+        if (!frame.height) return;
+
+        // Progress runs +1 (layer still below the fold) to -1 (fully scrolled past),
+        // so the drift is measured against this layer, not the page scroll offset.
+        const travel = (viewport + frame.height) / 2;
+        const raw = (frame.top + frame.height / 2 - viewport / 2) / travel;
+        const progress = Math.max(-1, Math.min(1, raw));
+
+        // The upscale is the only slack available; capping the drift to it means
+        // the image can never slide off its frame and expose the section behind.
+        const slack = frame.height * (scale - 1) / 2;
+        const amplitude = Math.min(speed * travel, slack);
+        const shift = -progress * amplitude;
+        layer.style.transform = `translate3d(0, ${shift}px, 0) scale(${scale})`;
       });
       ticking = false;
     };
