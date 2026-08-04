@@ -42,17 +42,16 @@
       </div>
 
       <form data-ajax-form="Account created — welcome to TVA Motors." data-ajax-redirect="inventory.html" class="space-y-5">
-        <div class="grid grid-cols-2 gap-4">
-          <div>
-            <label class="field-label !text-white/50" for="firstName">First name</label>
-            <input type="text" id="firstName" required autocomplete="given-name"
-                   class="field !bg-white/10 !border-white/15 !text-white">
-          </div>
-          <div>
-            <label class="field-label !text-white/50" for="lastName">Last name</label>
-            <input type="text" id="lastName" required autocomplete="family-name"
-                   class="field !bg-white/10 !border-white/15 !text-white">
-          </div>
+        <div>
+          <label class="field-label !text-white/50" for="firstName">First name</label>
+          <input type="text" id="firstName" required autocomplete="given-name"
+                 class="field !bg-white/10 !border-white/15 !text-white">
+        </div>
+
+        <div>
+          <label class="field-label !text-white/50" for="lastName">Last name</label>
+          <input type="text" id="lastName" required autocomplete="family-name"
+                 class="field !bg-white/10 !border-white/15 !text-white">
         </div>
 
         <div>
@@ -98,10 +97,6 @@
         Already registered? <a href="login.html" class="text-accent font-semibold hover:underline">Sign in</a>
       </p>
     </div>
-
-    <a href="index.html" class="mt-6 flex items-center justify-center gap-2 text-[11px] font-bold uppercase tracking-[.16em] text-white/40 hover:text-accent transition">
-      <i data-lucide="arrow-left" class="w-3 h-3"></i> Back to home
-    </a>
   </main>
 
   <script src="assets/js/main.js"></script>

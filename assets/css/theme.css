@@ -80,9 +80,11 @@ body {
 .mesh-bg::before {
   content: '';
   position: absolute;
-  /* Bleed above and to the sides only — a bottom bleed on a full-page
-     .mesh-bg <main> would add hundreds of px of scrollable space under the footer. */
-  inset: -20% -10% 0;
+  /* Bleed above only. A bottom bleed on a full-page .mesh-bg <main> would add
+     hundreds of px of scrollable space under the footer, and a side bleed adds
+     10% of the page width of horizontal scroll — which lets narrow viewports
+     pan sideways and cuts off the fixed navbar. */
+  inset: -20% 0 0;
   z-index: -1;
   pointer-events: none;
   background:
@@ -285,6 +287,8 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  /* Never let a flex parent squash the circle out of round or off the bar. */
+  flex: none;
   width: 2.5rem; height: 2.5rem;
   border-radius: 99px;
   border: 1px solid var(--line);
@@ -451,6 +455,13 @@ header.site-nav.is-stuck {
   transform: none;
   filter: none;
 }
+/* On narrow viewports a revealed-from-the-side element already spans the full
+   column, so its start offset pokes past the right edge and makes the page
+   pannable — which drags the fixed navbar out of view. Reveal vertically. */
+@media (max-width: 640px) {
+  [data-reveal='left'],
+  [data-reveal='right'] { transform: translateY(28px); }
+}
 
 /* Hero headline, split into lines by interactive.js.
    The padding keeps descenders from being clipped by the mask. */
@@ -464,23 +475,20 @@ header.site-nav.is-stuck {
 
 /* Scroll cue */
 .scroll-cue {
-  width: 26px; height: 42px;
-  border: 1px solid rgba(255, 255, 255, .35);
-  border-radius: 99px;
   display: flex;
+  align-items: center;
   justify-content: center;
-  padding-top: 7px;
+  color: var(--gold);
 }
-.scroll-cue i, .scroll-cue span {
-  width: 3px; height: 8px;
-  border-radius: 99px;
-  background: var(--gold);
+.scroll-cue i, .scroll-cue svg {
+  width: 22px; height: 22px;
+  stroke-width: 2.25;
   animation: cueDrop 1.8s ease-in-out infinite;
 }
 @keyframes cueDrop {
-  0%   { opacity: 0; transform: translateY(0); }
+  0%   { opacity: 0; transform: translateY(-5px); }
   35%  { opacity: 1; }
-  100% { opacity: 0; transform: translateY(16px); }
+  100% { opacity: 0; transform: translateY(11px); }
 }
 
 /* --------------------------------------------------------------------------
@@ -639,6 +647,9 @@ header.site-nav.is-stuck {
 
 .field {
   width: 100%;
+  /* Form controls default to min-width:auto, so as a flex/grid item a select
+     refuses to shrink below its longest option and blows out narrow layouts. */
+  min-width: 0;
   padding: .8rem 1rem;
   border-radius: .75rem;
   background: color-mix(in srgb, var(--ink) 4%, transparent);
@@ -655,7 +666,9 @@ header.site-nav.is-stuck {
   color: #FFFFFF;
   background-color: #0A0A0B;
 }
-.field::placeholder { color: color-mix(in srgb, var(--ink) 38%, transparent); }
+/* Tracks the field's own colour, so fields forced to !text-white on a dark
+   panel stay legible in light mode instead of inheriting near-black --ink. */
+.field::placeholder { color: currentColor; opacity: .45; }
 .field:focus {
   outline: none;
   border-color: var(--gold);
@@ -1067,51 +1080,6 @@ input[type='range']::-moz-range-thumb {
 .tl-item:hover .tl-item__text { opacity: .85; }
 
 /* --------------------------------------------------------------------------
-   Custom cursor (fine pointers only)
-   -------------------------------------------------------------------------- */
-
-@media (pointer: fine) {
-  body.has-custom-cursor,
-  body.has-custom-cursor a,
-  body.has-custom-cursor button,
-  body.has-custom-cursor [role='button'],
-  body.has-custom-cursor label { cursor: none; }
-
-  #custom-cursor {
-    position: fixed;
-    top: 0; left: 0;
-    width: 8px; height: 8px;
-    border-radius: 99px;
-    background: var(--gold);
-    pointer-events: none;
-    z-index: 10080;
-    transition: width .25s var(--ease), height .25s var(--ease), opacity .25s;
-  }
-  #custom-cursor-follower {
-    position: fixed;
-    top: 0; left: 0;
-    width: 38px; height: 38px;
-    border-radius: 99px;
-    border: 1px solid rgba(234, 179, 8, .55);
-    pointer-events: none;
-    z-index: 10070;
-    transition: width .3s var(--ease), height .3s var(--ease),
-                background-color .3s, border-color .3s, opacity .25s;
-  }
-  body.cursor-hover #custom-cursor { width: 4px; height: 4px; }
-  body.cursor-hover #custom-cursor-follower {
-    width: 60px; height: 60px;
-    background: rgba(234, 179, 8, .13);
-    border-color: rgba(234, 179, 8, .15);
-  }
-}
-
-/* Inputs keep a real caret even with the custom cursor on */
-body.has-custom-cursor input,
-body.has-custom-cursor textarea,
-body.has-custom-cursor select { cursor: auto; }
-
-/* --------------------------------------------------------------------------
    Utilities
    -------------------------------------------------------------------------- */
 
@@ -1141,6 +1109,4 @@ body.has-custom-cursor select { cursor: auto; }
   [data-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; }
   .split-line > span { transform: none !important; }
   .marquee__track { animation: none !important; }
-  #custom-cursor, #custom-cursor-follower { display: none !important; }
-  body.has-custom-cursor, body.has-custom-cursor * { cursor: auto !important; }
 }

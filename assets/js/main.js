@@ -1,12 +1,11 @@
 /* ==========================================================================
    TVA Motors — core shell behaviour
-   Preloader, navigation, theme toggle, scroll reveal, parallax, cursor.
+   Preloader, navigation, theme toggle, scroll reveal, parallax.
    Component-level interactions live in interactive.js.
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = window.matchMedia('(pointer: fine)').matches;
 
   /* ------------------------------------------------------------- preloader */
 
@@ -232,54 +231,4 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  /* ----------------------------------------------------------- custom cursor */
-
-  if (finePointer && !reduceMotion) {
-    document.body.classList.add('has-custom-cursor');
-
-    const cursor = document.createElement('div');
-    cursor.id = 'custom-cursor';
-    const follower = document.createElement('div');
-    follower.id = 'custom-cursor-follower';
-    [cursor, follower].forEach((el) => {
-      el.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(el);
-    });
-
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
-    let followerX = mouseX;
-    let followerY = mouseY;
-
-    window.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      cursor.style.transform = `translate(${mouseX - 4}px, ${mouseY - 4}px)`;
-    });
-
-    document.addEventListener('mouseleave', () => {
-      cursor.style.opacity = '0';
-      follower.style.opacity = '0';
-    });
-    document.addEventListener('mouseenter', () => {
-      cursor.style.opacity = '1';
-      follower.style.opacity = '1';
-    });
-
-    (function trail() {
-      followerX += (mouseX - followerX) * 0.16;
-      followerY += (mouseY - followerY) * 0.16;
-      follower.style.transform = `translate(${followerX - 19}px, ${followerY - 19}px)`;
-      requestAnimationFrame(trail);
-    })();
-
-    // Delegated so dynamically injected markup (modals, tray) works too.
-    const hoverSelector = 'a, button, input, textarea, select, [role="button"], [data-bg], .chip';
-    document.addEventListener('mouseover', (e) => {
-      if (e.target.closest(hoverSelector)) document.body.classList.add('cursor-hover');
-    });
-    document.addEventListener('mouseout', (e) => {
-      if (e.target.closest(hoverSelector)) document.body.classList.remove('cursor-hover');
-    });
-  }
 });
